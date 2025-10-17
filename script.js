@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-  // User Account, Cart, Wishlist, Search, and UI Logic
-  // Wishlist logic
+  
   window.addToWishlist = function(item) {
     if (!currentUser) {
       showUserModal();
@@ -37,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function() {
     alert('Wishlist: ' + users[currentUser].wishlist.join(', '));
   });
 
-  // Live search logic
+  
   document.getElementById('searchInput').addEventListener('input', function(e) {
     const query = e.target.value.toLowerCase();
     document.querySelectorAll('.grid .bg-white').forEach(card => {
@@ -46,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Logout logic
+  
   function logoutUser() {
     localStorage.removeItem('currentUser');
     currentUser = null;
@@ -55,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function() {
     showCartMessage('Logged out!');
     setTimeout(() => location.reload(), 800);
   }
-  // Add logout button to profile modal
+  
   const userModal = document.getElementById('userModal');
   if (userModal && !document.getElementById('logoutBtn')) {
     const btn = document.createElement('button');
@@ -66,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function() {
     userModal.querySelector('form').insertAdjacentElement('afterend', btn);
   }
 
-  // Cart preview modal
+
   function showCartPreview() {
     if (!currentUser) {
       showUserModal();
@@ -81,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   document.getElementById('cartBtn').addEventListener('dblclick', showCartPreview);
 
-  // Add to wishlist buttons for each product
+  
   document.querySelectorAll('.bg-white .p-4').forEach(card => {
     const name = card.querySelector('h3')?.textContent;
     if (name && !card.querySelector('.wishlist-btn')) {
@@ -93,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // Initial render
+  
   renderWishlist();
   let currentUser = localStorage.getItem('currentUser') || null;
 
@@ -158,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function() {
     showCartMessage('Added to cart!');
   }
 
-  // Buy Now logic and order history
+  
   window.buyNow = function(item, price) {
     if (!currentUser) {
       showUserModal();
@@ -204,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Render order history on login
+  
   document.getElementById('registerForm').addEventListener('submit', function() {
     setTimeout(renderOrderHistory, 300);
   });
@@ -247,7 +246,6 @@ document.addEventListener('DOMContentLoaded', function() {
     showCartMessage('Purchase successful!');
   }
 
-  // Modal event listeners
   document.getElementById('profileBtn').addEventListener('click', showUserModal);
   document.getElementById('closeModal').addEventListener('click', hideUserModal);
   document.getElementById('registerForm').addEventListener('submit', function(e) {
